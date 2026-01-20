@@ -1,0 +1,132 @@
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+        <div class="stat-content">
+            <div class="stat-title">{{ stat.title }}</div>
+            <div class="stat-value">{{ stat.value }}</div>
+            <div class="stat-footer">
+                <span class="stat-change" [class.positive]="stat.isPositive" [class.negative]="!stat.isPositive">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline *ngIf="stat.isPositive" points="18 15 12 9 6 15" />
+                        <polyline *ngIf="!stat.isPositive" points="6 9 12 15 18 9" />
+                    </svg>
+                    {{ stat.change }}
+                </span>
+                <span class="stat-period">{{ stat.period }}</span>
+            </div>
+        </div>
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path [attr.d]="getIconPath(stat.iconType)" />
+            </svg>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="charts-row">
+    <!-- Revenue Chart -->
+    <div class="chart-card revenue-chart">
+        <div class="chart-header">
+            <h3>Revenue</h3>
+            <div class="chart-legend">
+                <span class="legend-item">
+                    <span class="legend-dot current"></span>
+                    Current Week <strong>$58,211</strong>
+                </span>
+                <span class="legend-item">
+                    <span class="legend-dot previous"></span>
+                    Previous Week <strong>$68,768</strong>
+                </span>
+            </div>
+        </div>
+        <div class="chart-body">
+            <canvas #revenueChart></canvas>
+        </div>
+    </div>
+
+    <!-- Total Sales Chart -->
+    <div class="chart-card sales-chart">
+        <h3>Total Sales</h3>
+        <div class="chart-body">
+            <div class="doughnut-wrapper">
+                <canvas #ordersChart></canvas>
+                <div class="doughnut-center">
+                    <div class="center-value">38.6%</div>
+                </div>
+            </div>
+            <div class="sales-legend">
+                <div class="legend-item" *ngFor="let item of salesByChannel">
+                    <span class="legend-dot" [style.background-color]="item.color"></span>
+                    <span class="legend-label">{{ item.name }}</span>
+                    <span class="legend-value">{{ item.amount }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Users Table -->
+<div class="table-card">
+    <div class="table-header">
+        <h3>Recent Users</h3>
+        <div class="table-actions">
+            <button class="filter-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                Filter
+            </button>
+            <button class="see-all-btn">See All</button>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        <input type="checkbox">
+                    </th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Join Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let user of recentUsers">
+                    <td>
+                        <input type="checkbox">
+                    </td>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar" [style.background-color]="user.color">{{ user.avatar }}
+                            </div>
+                            <span>{{ user.name }}</span>
+                        </div>
+                    </td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role }}</td>
+                    <td>
+                        <span class="status-badge" [class.active]="user.status === 'Active'">
+                            {{ user.status }}
+                        </span>
+                    </td>
+                    <td>{{ user.joinDate }}</td>
+                    <td>
+                        <button class="action-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="12" cy="12" r="1" />
+                                <circle cx="19" cy="12" r="1" />
+                                <circle cx="5" cy="12" r="1" />
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

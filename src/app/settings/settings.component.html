@@ -1,0 +1,180 @@
+<div class="settings-grid">
+
+    <!-- Account Settings -->
+    <div class="settings-card">
+        <div class="card-header">
+            <div class="icon-wrapper primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+            </div>
+            <h3>Account Settings</h3>
+        </div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" [(ngModel)]="user.name" class="form-input" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" [(ngModel)]="user.email" class="form-input" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <input type="text" [value]="user.role" class="form-input" disabled>
+                <span class="help-text">Your role cannot be changed manually.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="settings-card">
+        <div class="card-header">
+            <div class="icon-wrapper warning">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+            </div>
+            <h3>Notification Preferences</h3>
+        </div>
+        <div class="card-body">
+            <div class="toggle-group">
+                <div class="toggle-info">
+                    <h4>Email Notifications</h4>
+                    <p>Receive updates about your account via email.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" [(ngModel)]="settings.notifications.email">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-group">
+                <div class="toggle-info">
+                    <h4>Push Notifications</h4>
+                    <p>Get real-time browser notifications.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" [(ngModel)]="settings.notifications.push">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-group">
+                <div class="toggle-info">
+                    <h4>SMS Alerts</h4>
+                    <p>Critical account alerts via text message.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" [(ngModel)]="settings.notifications.sms">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security -->
+    <div class="settings-card">
+        <div class="card-header">
+            <div class="icon-wrapper error">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+            </div>
+            <h3>Security & Privacy</h3>
+        </div>
+        <div class="card-body">
+            <div class="toggle-group">
+                <div class="toggle-info">
+                    <h4>Two-Factor Authentication</h4>
+                    <p>Add an extra layer of security to your account.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" [(ngModel)]="settings.security.twoFactor">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="divider"></div>
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" class="form-input" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" class="form-input" placeholder="••••••••">
+            </div>
+        </div>
+    </div>
+
+    <!-- Appearance -->
+    <div class="settings-card">
+        <div class="card-header">
+            <div class="icon-wrapper success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+            </div>
+            <h3>Appearance</h3>
+        </div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Interface Theme</label>
+                <div class="theme-selector">
+                    <button class="theme-option" [class.active]="settings.appearance.theme === 'light'"
+                        (click)="setTheme('light')">
+                        <div class="theme-preview light">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div class="preview-bar"></div>
+                                <div class="preview-line"></div>
+                                <div class="preview-line short"></div>
+                            </div>
+                        </div>
+                        <span class="theme-label">Light</span>
+                    </button>
+                    <button class="theme-option" [class.active]="settings.appearance.theme === 'dark'"
+                        (click)="setTheme('dark')">
+                        <div class="theme-preview dark">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div class="preview-bar"></div>
+                                <div class="preview-line"></div>
+                                <div class="preview-line short"></div>
+                            </div>
+                        </div>
+                        <span class="theme-label">Dark</span>
+                    </button>
+                    <button class="theme-option" [class.active]="settings.appearance.theme === 'system'"
+                        (click)="setTheme('system')">
+                        <div class="theme-preview system">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div class="preview-bar"></div>
+                                <div class="preview-line"></div>
+                                <div class="preview-line short"></div>
+                            </div>
+                        </div>
+                        <span class="theme-label">System</span>
+                    </button>
+                </div>
+            </div>
+            <div class="toggle-group">
+                <div class="toggle-info">
+                    <h4>Compact Mode</h4>
+                    <p>Reduce whitespace for data-heavy views.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" [(ngModel)]="settings.appearance.compactMode">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="settings-actions">
+    <button class="cancel-btn" (click)="discardChanges()">Discard Changes</button>
+    <button class="save-btn" (click)='saveSettings()'>Save Changes</button>
+</div>
